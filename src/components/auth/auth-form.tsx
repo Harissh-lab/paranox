@@ -39,7 +39,7 @@ export function AuthForm() {
   const isLogin = tab === 'login';
 
   const buttonText = isLogin ? "Login to your Dashboard" : "Create Account";
-  const linkHref = tab === "login" ? "/student" : role === "student" ? "/student" : "/business";
+  const linkHref = isLogin ? (role === 'student' ? '/student' : '/business') : (role === 'student' ? '/student' : '/business');
 
   return (
     <div className="flex flex-col items-center space-y-4">
