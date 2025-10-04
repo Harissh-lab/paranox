@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "avatar-student",
+      "description": "Student avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1529068755536-a5ade0dcb4e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzU5NTYxNjAzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "avatar-business",
+      "description": "Business owner avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1531058240690-006c446962d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMG93bmVyfGVufDB8fHx8MTc1OTU1MTIyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business owner"
+    },
+    {
+      "id": "cafe-logo",
+      "description": "Cafe logo",
+      "imageUrl": "https://images.unsplash.com/photo-1622988694506-86a47ac1c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FmZSUyMGxvZ298ZW58MHx8fHwxNzU5NTk2NjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cafe logo"
+    },
+    {
+      "id": "supermarket-logo",
+      "description": "Supermarket logo",
+      "imageUrl": "https://images.unsplash.com/photo-1567140822252-2c081eab6daa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdXBlcm1hcmtldCUyMGxvZ298ZW58MHx8fHwxNzU5NTk2NjQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "supermarket logo"
+    },
+    {
+      "id": "pharmacy-logo",
+      "description": "Pharmacy logo",
+      "imageUrl": "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwaGFybWFjeSUyMGxvZ298ZW58MHx8fHwxNzU5NTE0NzY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pharmacy logo"
+    },
+    {
+      "id": "bookstore-logo",
+      "description": "Bookstore logo",
+      "imageUrl": "https://images.unsplash.com/photo-1577058005446-f4380dcc4e08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxib29rc3RvcmUlMjBsb2dvfGVufDB8fHx8MTc1OTU0NDkwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bookstore logo"
+    },
+    {
+      "id": "bread-deal",
+      "description": "Deal on bread",
+      "imageUrl": "https://images.unsplash.com/photo-1756733740149-6f2df82992ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmVhZCUyMGJha2VyeXxlbnwwfHx8fDE3NTk1ODYwOTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bread bakery"
+    }
+  ]
 }
