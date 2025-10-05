@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   User,
   Users,
+  Zap,
 } from "lucide-react";
 import * as React from "react";
 
@@ -36,6 +37,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const getRole = () => {
     if (pathname.startsWith("/business")) return "business";
     if (pathname.startsWith("/student")) return "student";
+    if (pathname.startsWith("/shopper")) return "customer";
     return "customer";
   }
 
@@ -60,22 +62,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   ];
 
   const customerLinks = [
-    { href: "/student/deals", label: "Local Deals", icon: ShoppingBag },
-    { href: "/student/profile", label: "Profile", icon: User },
+    { href: "/shopper", label: "Products", icon: ShoppingBag },
+    { href: "/shopper/deals", label: "Flash Deals", icon: Zap },
+    { href: "/student/profile", label: "Profile", icon: User }, // Reuse student profile for now
   ];
 
   const navLinks = isStudent ? studentLinks : (isBusiness ? businessLinks : customerLinks);
   const studentAvatar = PlaceHolderImages.find((p) => p.id === "avatar-student");
   const businessAvatar = PlaceHolderImages.find((p) => p.id === "avatar-business");
-  // TO DO: Add customer avatar
-  const customerAvatar = PlaceHolderImages.find((p) => p.id === "avatar-student"); 
+  const customerAvatar = PlaceHolderImages.find((p) => p.id === "avatar-customer"); 
 
   const getPageTitle = () => {
+    // Handle exact matches first
+    if (pathname === '/shopper') return "Products";
+    if (pathname === '/shopper/deals') return "Flash Deals";
+
     const link = navLinks.find(link => pathname.startsWith(link.href) && (link.href === pathname || pathname.length > link.href.length));
     if (link) return link.label;
     if (isBusiness) return "Business Dashboard";
     if (isStudent) return "Student Dashboard";
-    if (isCustomer) return "Local Deals";
+    if (isCustomer) return "Products";
     return "CampusConnect";
   };
   
@@ -84,7 +90,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const getProfileLink = () => {
     if(isBusiness) return "/business/profile";
     if(isStudent) return "/student/profile";
-    return "/student/profile";
+    return "/student/profile"; // Reuse student profile for now
   }
 
   const getAvatar = () => {
@@ -116,7 +122,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuItem key={link.href}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname === link.href || pathname.startsWith(link.href + '/')}
+                  isActive={pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href + '/'))}
                   tooltip={link.label}
                 >
                   <Link href={link.href}>

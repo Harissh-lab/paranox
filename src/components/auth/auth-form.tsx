@@ -42,10 +42,10 @@ export function AuthForm() {
   const buttonText = isLogin ? "Login to your Dashboard" : "Create Account";
   
   const getLinkHref = () => {
-    if (isLogin) {
-        return role === 'student' ? '/student' : (role === 'business' ? '/business' : '/student/deals');
-    }
-    return role === 'student' ? '/student' : (role === 'business' ? '/business' : '/student/deals');
+    if (role === 'student') return '/student';
+    if (role === 'business') return '/business';
+    if (role === 'customer') return '/shopper';
+    return '/'; // Fallback
   }
 
   const linkHref = getLinkHref();

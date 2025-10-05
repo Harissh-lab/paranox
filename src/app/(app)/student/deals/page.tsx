@@ -1,20 +1,26 @@
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
-import { ShoppingBag } from "lucide-react";
+import { DealCard, DealCardSkeleton } from '@/components/shopper/deal-card';
+import { deals } from '@/lib/data';
 
 export default function DealsPage() {
+    // This page is now intended for all users, not just students.
+    // The content is the same as the new /shopper/deals page.
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Local Deals</CardTitle>
-                <CardDescription>Find exclusive deals from businesses around your campus.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <div className="flex flex-col items-center justify-center text-center py-12 border-2 border-dashed rounded-lg">
-                    <ShoppingBag className="h-12 w-12 text-muted-foreground mb-4" />
-                    <h3 className="text-xl font-semibold">Coming Soon!</h3>
-                    <p className="text-muted-foreground">The "Sell Stock" feature for businesses and "Local Deals" for students will be available in Phase 2.</p>
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl font-bold tracking-tight">Local Deals</h1>
+                <p className="text-muted-foreground">Find exclusive deals from businesses around your campus.</p>
+            </div>
+            {deals.length > 0 ? (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {deals.map(deal => (
+                        <DealCard key={deal.id} deal={deal} />
+                    ))}
                 </div>
-            </CardContent>
-        </Card>
+            ) : (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {[...Array(8)].map((_, i) => <DealCardSkeleton key={i} />)}
+                </div>
+            )}
+        </div>
     );
 }
