@@ -74,7 +74,7 @@ export function AuthForm() {
             </CardHeader>
             <CardContent className="space-y-4">
                 <RadioGroup value={role} onValueChange={setRole} className="grid grid-cols-3 gap-4">
-                <div>
+                <div className="group">
                   <RadioGroupItem value="student" id="student-login" className="peer sr-only" />
                   <Label
                     htmlFor="student-login"
@@ -84,7 +84,7 @@ export function AuthForm() {
                     Student
                   </Label>
                 </div>
-                <div>
+                <div className="group">
                   <RadioGroupItem value="business" id="business-login" className="peer sr-only" />
                   <Label
                     htmlFor="business-login"
@@ -94,7 +94,7 @@ export function AuthForm() {
                     Business
                   </Label>
                 </div>
-                <div>
+                <div className="group">
                   <RadioGroupItem value="customer" id="customer-login" className="peer sr-only" />
                   <Label
                     htmlFor="customer-login"
@@ -225,10 +225,5 @@ export function AuthForm() {
       </p>
     </div>
   );
-}
-
-    
-    
-    
 
     
