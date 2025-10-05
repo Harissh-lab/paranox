@@ -8,7 +8,6 @@ export type Job = {
   location: string;
   distance: string;
   pay: string;
-  hours: string;
   type: 'Cafe' | 'Retail' | 'Pharmacy' | 'Other';
 };
 
