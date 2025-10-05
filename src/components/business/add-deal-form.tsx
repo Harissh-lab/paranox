@@ -48,6 +48,10 @@ export function AddDealForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       productName: "",
+      originalPrice: undefined,
+      dealPrice: undefined,
+      quantity: undefined,
+      description: "",
     },
   });
 

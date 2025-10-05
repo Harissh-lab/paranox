@@ -40,6 +40,9 @@ export function AddProductForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       productName: "",
+      price: undefined,
+      stock: undefined,
+      description: "",
     },
   });
 
