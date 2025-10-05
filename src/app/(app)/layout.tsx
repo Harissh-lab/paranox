@@ -7,6 +7,7 @@ import {
   Briefcase,
   LayoutDashboard,
   LogOut,
+  Package,
   Settings,
   ShoppingBag,
   User,
@@ -58,6 +59,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { href: "/business/jobs", label: "Job Postings", icon: Briefcase },
     { href: "/business/applicants", label: "Applicants", icon: Users },
     { href: "/business/deals", label: "Flash Deals", icon: ShoppingBag },
+    { href: "/business/inventory", label: "Inventory", icon: Package },
     { href: "/business/profile", label: "Profile", icon: User },
   ];
 

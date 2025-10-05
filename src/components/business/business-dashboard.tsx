@@ -24,11 +24,10 @@ import { InventoryTable } from "./inventory-table";
 export function BusinessDashboard() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="mb-4 grid w-full grid-cols-4">
+      <TabsList className="mb-4 grid w-full grid-cols-3">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="jobs">Hire Staff</TabsTrigger>
         <TabsTrigger value="deals">Sell Stock</TabsTrigger>
-        <TabsTrigger value="inventory">Inventory</TabsTrigger>
       </TabsList>
 
       <TabsContent value="overview">
@@ -141,18 +140,6 @@ export function BusinessDashboard() {
             </CardHeader>
             <CardContent>
                 <AddDealForm />
-            </CardContent>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="inventory">
-        <Card>
-            <CardHeader>
-                <CardTitle>Inventory Management</CardTitle>
-                <CardDescription>Track your stock and identify products nearing expiration.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <InventoryTable />
             </CardContent>
         </Card>
       </TabsContent>
