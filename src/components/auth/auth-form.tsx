@@ -54,8 +54,8 @@ export function AuthForm() {
   return (
     <div className="flex flex-col items-center space-y-4">
        <div className="flex items-center space-x-2">
-         <Activity className="h-8 w-8 text-primary-foreground" />
-         <h1 className="text-3xl font-bold font-headline text-primary-foreground/90">CampusConnect</h1>
+         <Activity className="h-8 w-8 text-primary" />
+         <h1 className="text-3xl font-bold font-headline text-foreground">CampusConnect</h1>
        </div>
        <p className="text-muted-foreground text-center">Your hyper-local student ecosystem.</p>
 
@@ -152,7 +152,7 @@ export function AuthForm() {
                   >
                     <User className="mb-3 h-6 w-6" />
                     Student
-                    <span className="text-xs text-primary-foreground/80 mt-1 text-center">Find local jobs and deals</span>
+                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground/80 mt-1 text-center">Find local jobs and deals</span>
                   </Label>
                 </div>
                 <div>
@@ -163,7 +163,7 @@ export function AuthForm() {
                   >
                     <Briefcase className="mb-3 h-6 w-6" />
                     Business
-                    <span className="text-xs text-primary-foreground/80 mt-1 text-center">Hire staff and sell stock</span>
+                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground/80 mt-1 text-center">Hire staff and sell stock</span>
                   </Label>
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export function AuthForm() {
                   >
                     <ShoppingBag className="mb-3 h-6 w-6" />
                     Shopper
-                    <span className="text-xs text-primary-foreground/80 mt-1 text-center">Browse and buy local deals</span>
+                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground/80 mt-1 text-center">Browse and buy local deals</span>
                   </Label>
                 </div>
               </RadioGroup>
@@ -226,7 +226,3 @@ export function AuthForm() {
     </div>
   );
 }
-
-    
-
-    
