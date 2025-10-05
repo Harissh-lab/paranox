@@ -1,3 +1,5 @@
+import { addDays, differenceInDays } from 'date-fns';
+
 export type Job = {
   id: string;
   title: string;
@@ -99,6 +101,8 @@ export const applicants: StudentApplicant[] = [
 
 export type UserRole = 'student' | 'business' | 'customer';
 
+const today = new Date();
+
 export type Product = {
   id: string;
   name: string;
@@ -106,18 +110,23 @@ export type Product = {
   price: number;
   imageId: string;
   business: string;
+  stock: number;
+  expiryDate: Date;
 };
 
 export const products: Product[] = [
-  { id: 'p1', name: 'Fresh Apples', description: 'Crisp and juicy, locally sourced.', price: 150, imageId: 'product-apples', business: 'Gupta Supermarket'},
-  { id: 'p2', name: 'Whole Wheat Bread', description: 'Bakery-fresh whole wheat loaf.', price: 50, imageId: 'bread-deal', business: 'Campus Coffee Co.'},
-  { id: 'p3', name: 'Instant Noodles', description: 'Quick and easy meal for late nights.', price: 20, imageId: 'product-noodles', business: 'Gupta Supermarket'},
-  { id: 'p4', name: 'Cold Brew Coffee', description: 'Smooth, rich, and ready to drink.', price: 120, imageId: 'product-coffee', business: 'Campus Coffee Co.'},
-  { id: 'p5', name: 'Classic Notebook', description: 'A5 size, 200 ruled pages.', price: 80, imageId: 'product-notebook', business: 'The Book Nook'},
-  { id: 'p6', name: 'Pain Relief Balm', description: 'Effective relief for headaches and body aches.', price: 45, imageId: 'product-balm', business: 'HealthFirst Pharmacy'},
-  { id: 'p7', name: 'Organic Milk', description: '1L carton of fresh organic milk.', price: 70, imageId: 'product-milk', business: 'Gupta Supermarket'},
-  { id: 'p8', name: 'Ballpoint Pens', description: 'Pack of 5, smooth writing.', price: 30, imageId: 'product-pens', business: 'The Book Nook'},
+  { id: 'p1', name: 'Fresh Apples', description: 'Crisp and juicy, locally sourced.', price: 150, imageId: 'product-apples', business: 'Gupta Supermarket', stock: 20, expiryDate: addDays(today, 10) },
+  { id: 'p2', name: 'Whole Wheat Bread', description: 'Bakery-fresh whole wheat loaf.', price: 50, imageId: 'bread-deal', business: 'Campus Coffee Co.', stock: 15, expiryDate: addDays(today, 3) },
+  { id: 'p3', name: 'Instant Noodles', description: 'Quick and easy meal for late nights.', price: 20, imageId: 'product-noodles', business: 'Gupta Supermarket', stock: 50, expiryDate: addDays(today, 90) },
+  { id: 'p4', name: 'Cold Brew Coffee', description: 'Smooth, rich, and ready to drink.', price: 120, imageId: 'product-coffee', business: 'Campus Coffee Co.', stock: 30, expiryDate: addDays(today, 14) },
+  { id: 'p5', name: 'Classic Notebook', description: 'A5 size, 200 ruled pages.', price: 80, imageId: 'product-notebook', business: 'The Book Nook', stock: 40, expiryDate: addDays(today, 365) },
+  { id: 'p6', name: 'Pain Relief Balm', description: 'Effective relief for headaches and body aches.', price: 45, imageId: 'product-balm', business: 'HealthFirst Pharmacy', stock: 25, expiryDate: addDays(today, 180) },
+  { id: 'p7', name: 'Organic Milk (1L)', description: '1L carton of fresh organic milk.', price: 70, imageId: 'product-milk', business: 'Gupta Supermarket', stock: 12, expiryDate: addDays(today, 1) },
+  { id: 'p8', name: 'Ballpoint Pens', description: 'Pack of 5, smooth writing.', price: 30, imageId: 'product-pens', business: 'The Book Nook', stock: 60, expiryDate: addDays(today, 365) },
+  { id: 'p9', name: 'Yogurt Cups', description: 'Assorted fruit yogurt cups.', price: 40, imageId: 'product-yogurt', business: 'Gupta Supermarket', stock: 24, expiryDate: addDays(today, 6) },
+  { id: 'p10', name: 'Cheddar Cheese Block', description: '200g block of sharp cheddar.', price: 250, imageId: 'product-cheese', business: 'Gupta Supermarket', stock: 8, expiryDate: addDays(today, 2) },
 ];
+
 
 export type Deal = {
   id: string;
@@ -127,10 +136,21 @@ export type Deal = {
   originalPrice: number;
   dealPrice: number;
   endsIn: string;
+  expiryDate: Date;
+  quantity: number;
 };
 
 export const deals: Deal[] = [
-    { id: 'd1', title: 'Day-Old Croissants', business: 'Campus Coffee Co.', imageId: 'deal-croissant', originalPrice: 100, dealPrice: 50, endsIn: '2h' },
-    { id: 'd2', title: 'Ripe Bananas', business: 'Gupta Supermarket', imageId: 'deal-bananas', originalPrice: 60, dealPrice: 30, endsIn: '4h' },
-    { id: 'd3', title: 'Veggie Sandwiches', business: 'Campus Coffee Co.', imageId: 'deal-sandwich', originalPrice: 120, dealPrice: 70, endsIn: '1h' },
+    { id: 'd1', title: 'Day-Old Croissants', business: 'Campus Coffee Co.', imageId: 'deal-croissant', originalPrice: 100, dealPrice: 50, endsIn: '2h', expiryDate: addDays(today, -1), quantity: 10 },
+    { id: 'd2', title: 'Ripe Bananas', business: 'Gupta Supermarket', imageId: 'deal-bananas', originalPrice: 60, dealPrice: 30, endsIn: '4h', expiryDate: today, quantity: 20 },
+    { id: 'd3', title: 'Veggie Sandwiches', business: 'Campus Coffee Co.', imageId: 'deal-sandwich', originalPrice: 120, dealPrice: 70, endsIn: '1h', expiryDate: today, quantity: 5 },
+    { id: 'd4', title: 'Organic Milk (1L)', business: 'Gupta Supermarket', imageId: 'product-milk', originalPrice: 70, dealPrice: 40, endsIn: '1d', expiryDate: addDays(today, 1), quantity: 12 },
+
 ];
+
+export function getExpiryStatus(expiryDate: Date): 'safe' | 'nearing' | 'expired' {
+    const daysUntilExpiry = differenceInDays(expiryDate, new Date());
+    if (daysUntilExpiry < 0) return 'expired';
+    if (daysUntilExpiry <= 2) return 'nearing';
+    return 'safe';
+}

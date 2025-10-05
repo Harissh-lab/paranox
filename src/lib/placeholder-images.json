@@ -81,7 +81,7 @@
     {
       "id": "product-milk",
       "description": "Organic milk carton",
-      "imageUrl": "https://images.unsplash.com/photo-1641320785764-17cd1ab58a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaWxrJTIwY2FydG9ufGVufDB8fHx8MTc1OTU4NTgyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1641320785764-17cd1ab58a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaWxrJTIwY2FydG9ufGVufDB8fHx8fDE3NTk1ODU4MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "milk carton"
     },
     {
@@ -107,6 +107,18 @@
       "description": "Deal on sandwiches",
       "imageUrl": "https://images.unsplash.com/photo-1705647405231-c481e117e609?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZWxpJTIwc2FuZHdpY2h8ZW58MHx8fHwxNzU5NjUxNDE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "deli sandwich"
+    },
+    {
+      "id": "product-yogurt",
+      "description": "Fruit yogurt cups",
+      "imageUrl": "https://images.unsplash.com/photo-1564149504829-19de6979e264?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5b2d1cnQlMjBjdXB8ZW58MHx8fHwxNzYwMjE0NTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yogurt cup"
+    },
+    {
+      "id": "product-cheese",
+      "description": "Cheddar cheese block",
+      "imageUrl": "https://images.unsplash.com/photo-1618164436241-1898166d3192?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGVkZGFyJTIwY2hlZXNlfGVufDB8fHx8MTc2MDIxNDUwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheddar cheese"
     }
   ]
 }

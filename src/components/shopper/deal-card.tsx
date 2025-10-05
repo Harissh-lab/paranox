@@ -5,7 +5,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { Deal } from '@/lib/data';
 import { Badge } from '../ui/badge';
-import { Clock } from 'lucide-react';
+import { Clock, Package } from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
 
 type DealCardProps = {
   deal: Deal;
@@ -34,14 +35,18 @@ export function DealCard({ deal }: DealCardProps) {
         <CardTitle className="text-lg">{deal.title}</CardTitle>
         <CardDescription className="text-sm mt-1">{deal.business}</CardDescription>
         <div className="flex items-baseline gap-2 mt-2">
-            <p className="text-lg font-semibold text-destructive">₹{deal.dealPrice}</p>
+            <p className="text-2xl font-bold text-destructive">₹{deal.dealPrice}</p>
             <p className="text-sm text-muted-foreground line-through">₹{deal.originalPrice}</p>
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-2">
+            <Package className="h-4 w-4"/>
+            <span>{deal.quantity} available</span>
         </div>
       </CardContent>
       <CardFooter className="flex items-center justify-between p-4 pt-0 bg-secondary/50">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="h-4 w-4"/>
-            <span>Ends in {deal.endsIn}</span>
+            <span>Expires {formatDistanceToNow(deal.expiryDate, { addSuffix: true })}</span>
         </div>
         <Button size="sm">Claim Deal</Button>
       </CardFooter>
@@ -56,7 +61,8 @@ export function DealCardSkeleton() {
       <CardContent className="flex-grow p-4">
         <Skeleton className="h-6 w-3/4" />
         <Skeleton className="h-4 w-1/2 mt-2" />
-        <Skeleton className="h-6 w-1/4 mt-2" />
+        <Skeleton className="h-8 w-1/4 mt-2" />
+         <Skeleton className="h-4 w-1/3 mt-2" />
       </CardContent>
       <CardFooter className="flex items-center justify-between p-4 pt-0">
         <Skeleton className="h-4 w-1/3" />
