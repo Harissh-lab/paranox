@@ -144,7 +144,7 @@ export function AuthForm() {
             </CardHeader>
             <CardContent className="space-y-4">
                <RadioGroup value={role} onValueChange={setRole} className="grid grid-cols-3 gap-4">
-                 <div>
+                 <div className="group">
                   <RadioGroupItem value="student" id="student" className="peer sr-only" />
                   <Label
                     htmlFor="student"
@@ -152,10 +152,10 @@ export function AuthForm() {
                   >
                     <User className="mb-3 h-6 w-6" />
                     Student
-                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground mt-1 text-center">Find local jobs and deals</span>
+                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground group-hover:text-primary-foreground mt-1 text-center">Find local jobs and deals</span>
                   </Label>
                 </div>
-                <div>
+                <div className="group">
                   <RadioGroupItem value="business" id="business" className="peer sr-only" />
                   <Label
                     htmlFor="business"
@@ -163,10 +163,10 @@ export function AuthForm() {
                   >
                     <Briefcase className="mb-3 h-6 w-6" />
                     Business
-                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground mt-1 text-center">Hire staff and sell stock</span>
+                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground group-hover:text-primary-foreground mt-1 text-center">Hire staff and sell stock</span>
                   </Label>
                 </div>
-                <div>
+                <div className="group">
                   <RadioGroupItem value="customer" id="customer" className="peer sr-only" />
                   <Label
                     htmlFor="customer"
@@ -174,7 +174,7 @@ export function AuthForm() {
                   >
                     <ShoppingBag className="mb-3 h-6 w-6" />
                     Shopper
-                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground mt-1 text-center">Browse and buy local deals</span>
+                    <span className="text-xs text-muted-foreground peer-data-[state=checked]:text-primary-foreground group-hover:text-primary-foreground mt-1 text-center">Browse and buy local deals</span>
                   </Label>
                 </div>
               </RadioGroup>
@@ -227,4 +227,5 @@ export function AuthForm() {
   );
 }
 
+    
     
