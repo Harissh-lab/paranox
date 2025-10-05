@@ -27,10 +27,10 @@ export function ApplicantCard({ applicant }: { applicant: StudentApplicant }) {
         <div className="flex flex-wrap justify-center gap-1">
             {applicant.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
         </div>
-         <p className="text-sm text-muted-foreground pt-2 flex items-start gap-2 text-left">
+         <div className="text-sm text-muted-foreground pt-2 flex items-start gap-2 text-left">
             <Clock className="h-4 w-4 mt-1 shrink-0"/>
             <div><span className="font-medium text-foreground">Availability:</span> {applicant.availability}</div>
-         </p>
+         </div>
       </CardContent>
       <CardFooter className="grid grid-cols-2 gap-2">
         <Button variant="outline">
