@@ -7,7 +7,7 @@ export type Job = {
   distance: string;
   pay: string;
   hours: string;
-  type: 'Cafe' | 'Retail' | 'Pharmacy';
+  type: 'Cafe' | 'Retail' | 'Pharmacy' | 'Other';
 };
 
 export const jobs: Job[] = [
@@ -96,3 +96,5 @@ export const applicants: StudentApplicant[] = [
         avatarUrlId: 'avatar-student'
     }
 ];
+
+export type UserRole = 'student' | 'business' | 'customer';

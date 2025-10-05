@@ -5,6 +5,7 @@ import {
   Activity,
   Briefcase,
   User,
+  ShoppingBag,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -39,7 +40,15 @@ export function AuthForm() {
   const isLogin = tab === 'login';
 
   const buttonText = isLogin ? "Login to your Dashboard" : "Create Account";
-  const linkHref = isLogin ? (role === 'student' ? '/student' : '/business') : (role === 'student' ? '/student' : '/business');
+  
+  const getLinkHref = () => {
+    if (isLogin) {
+        return role === 'student' ? '/student' : (role === 'business' ? '/business' : '/student/deals');
+    }
+    return role === 'student' ? '/student' : (role === 'business' ? '/business' : '/student/deals');
+  }
+
+  const linkHref = getLinkHref();
 
   return (
     <div className="flex flex-col items-center space-y-4">
@@ -59,10 +68,42 @@ export function AuthForm() {
             <CardHeader>
               <CardTitle>Welcome Back</CardTitle>
               <CardDescription>
-                Enter your details to access your dashboard.
+                How are you using CampusConnect today?
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+                <RadioGroup defaultValue="student" className="grid grid-cols-3 gap-4" onValueChange={setRole}>
+                <div>
+                  <RadioGroupItem value="student" id="student-login" className="peer sr-only" />
+                  <Label
+                    htmlFor="student-login"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                  >
+                    <User className="mb-3 h-6 w-6" />
+                    Student
+                  </Label>
+                </div>
+                <div>
+                  <RadioGroupItem value="business" id="business-login" className="peer sr-only" />
+                  <Label
+                    htmlFor="business-login"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                  >
+                    <Briefcase className="mb-3 h-6 w-6" />
+                    Business
+                  </Label>
+                </div>
+                <div>
+                  <RadioGroupItem value="customer" id="customer-login" className="peer sr-only" />
+                  <Label
+                    htmlFor="customer-login"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                  >
+                    <ShoppingBag className="mb-3 h-6 w-6" />
+                    Shopper
+                  </Label>
+                </div>
+              </RadioGroup>
               <div className="space-y-2">
                 <Label htmlFor="email-login">Email</Label>
                 <Input id="email-login" type="email" placeholder="you@email.com" required />
@@ -98,14 +139,11 @@ export function AuthForm() {
         <TabsContent value="signup">
           <Card>
             <CardHeader>
-              <CardTitle>Create an Account</CardTitle>
-              <CardDescription>
-                Choose your role and create an account to get started.
-              </CardDescription>
+              <CardTitle>How will you be using CampusConnect?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-               <RadioGroup defaultValue="student" className="grid grid-cols-2 gap-4" onValueChange={setRole}>
-                <div>
+               <RadioGroup defaultValue="student" className="grid grid-cols-3 gap-4" onValueChange={setRole}>
+                 <div>
                   <RadioGroupItem value="student" id="student" className="peer sr-only" />
                   <Label
                     htmlFor="student"
@@ -113,6 +151,7 @@ export function AuthForm() {
                   >
                     <User className="mb-3 h-6 w-6" />
                     Student
+                    <span className="text-xs text-muted-foreground mt-1 text-center">Find local jobs and deals</span>
                   </Label>
                 </div>
                 <div>
@@ -123,12 +162,24 @@ export function AuthForm() {
                   >
                     <Briefcase className="mb-3 h-6 w-6" />
                     Business
+                    <span className="text-xs text-muted-foreground mt-1 text-center">Hire staff and sell stock</span>
+                  </Label>
+                </div>
+                <div>
+                  <RadioGroupItem value="customer" id="customer" className="peer sr-only" />
+                  <Label
+                    htmlFor="customer"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                  >
+                    <ShoppingBag className="mb-3 h-6 w-6" />
+                    Shopper
+                    <span className="text-xs text-muted-foreground mt-1 text-center">Browse and buy local deals</span>
                   </Label>
                 </div>
               </RadioGroup>
               <div className="space-y-2">
                 <Label htmlFor="email-signup">Email</Label>
-                <Input id="email-signup" type="email" placeholder={role === 'student' ? "student@university.edu" : "owner@business.com"} required />
+                <Input id="email-signup" type="email" placeholder={role === 'student' ? "student@university.edu" : (role === 'business' ? "owner@business.com" : "shopper@email.com")} required />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password-signup">Password</Label>

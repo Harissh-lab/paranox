@@ -32,7 +32,17 @@ import { Button } from "@/components/ui/button";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isBusiness = pathname.startsWith("/business");
+  
+  const getRole = () => {
+    if (pathname.startsWith("/business")) return "business";
+    if (pathname.startsWith("/student")) return "student";
+    return "customer";
+  }
+
+  const role = getRole();
+  const isBusiness = role === 'business';
+  const isStudent = role === 'student';
+  const isCustomer = role === 'customer';
 
   const studentLinks = [
     { href: "/student", label: "Job Board", icon: LayoutDashboard },
@@ -49,14 +59,45 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { href: "/business/profile", label: "Profile", icon: User },
   ];
 
-  const navLinks = isBusiness ? businessLinks : studentLinks;
+  const customerLinks = [
+    { href: "/student/deals", label: "Local Deals", icon: ShoppingBag },
+    { href: "/student/profile", label: "Profile", icon: User },
+  ];
 
+  const navLinks = isStudent ? studentLinks : (isBusiness ? businessLinks : customerLinks);
   const studentAvatar = PlaceHolderImages.find((p) => p.id === "avatar-student");
   const businessAvatar = PlaceHolderImages.find((p) => p.id === "avatar-business");
+  // TO DO: Add customer avatar
+  const customerAvatar = PlaceHolderImages.find((p) => p.id === "avatar-student"); 
 
-  const pageTitle = navLinks.find(
-    (link) => pathname.startsWith(link.href) && (link.href.length > (isBusiness ? 9 : 8) || link.href === pathname)
-  )?.label || (isBusiness ? "Business Dashboard" : "Student Dashboard");
+  const getPageTitle = () => {
+    const link = navLinks.find(link => pathname.startsWith(link.href) && (link.href === pathname || pathname.length > link.href.length));
+    if (link) return link.label;
+    if (isBusiness) return "Business Dashboard";
+    if (isStudent) return "Student Dashboard";
+    if (isCustomer) return "Local Deals";
+    return "CampusConnect";
+  };
+  
+  const pageTitle = getPageTitle();
+
+  const getProfileLink = () => {
+    if(isBusiness) return "/business/profile";
+    if(isStudent) return "/student/profile";
+    return "/student/profile";
+  }
+
+  const getAvatar = () => {
+    if(isBusiness) return businessAvatar;
+    if(isStudent) return studentAvatar;
+    return customerAvatar;
+  }
+
+  const getFallback = () => {
+    if(isBusiness) return "BG";
+    if(isStudent) return "SA";
+    return "CU";
+  }
 
   return (
     <SidebarProvider>
@@ -75,7 +116,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuItem key={link.href}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname.startsWith(link.href) && (link.href.length > (isBusiness ? 9 : 8) || link.href === pathname)}
+                  isActive={pathname === link.href || pathname.startsWith(link.href + '/')}
                   tooltip={link.label}
                 >
                   <Link href={link.href}>
@@ -119,17 +160,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <h1 className="text-xl font-semibold font-headline">{pageTitle}</h1>
           </div>
           <Button variant="ghost" size="icon" asChild>
-            <Link href={isBusiness ? "/business/profile" : "/student/profile"}>
+            <Link href={getProfileLink()}>
               <Avatar className="h-9 w-9">
                 <AvatarImage
-                  src={
-                    isBusiness
-                      ? businessAvatar?.imageUrl
-                      : studentAvatar?.imageUrl
-                  }
+                  src={getAvatar()?.imageUrl}
                   alt="Avatar"
                 />
-                <AvatarFallback>{isBusiness ? "BG" : "SA"}</AvatarFallback>
+                <AvatarFallback>{getFallback()}</AvatarFallback>
               </Avatar>
             </Link>
           </Button>
