@@ -72,7 +72,7 @@ export function AuthForm() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <RadioGroup defaultValue="student" className="grid grid-cols-3 gap-4" onValueChange={setRole}>
+                <RadioGroup value={role} onValueChange={setRole} className="grid grid-cols-3 gap-4">
                 <div>
                   <RadioGroupItem value="student" id="student-login" className="peer sr-only" />
                   <Label
@@ -142,7 +142,7 @@ export function AuthForm() {
               <CardTitle>How will you be using CampusConnect?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-               <RadioGroup defaultValue="student" className="grid grid-cols-3 gap-4" onValueChange={setRole}>
+               <RadioGroup value={role} onValueChange={setRole} className="grid grid-cols-3 gap-4">
                  <div>
                   <RadioGroupItem value="student" id="student" className="peer sr-only" />
                   <Label
