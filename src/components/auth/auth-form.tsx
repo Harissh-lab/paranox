@@ -78,7 +78,7 @@ export function AuthForm() {
                   <RadioGroupItem value="student" id="student-login" className="peer sr-only" />
                   <Label
                     htmlFor="student-login"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent peer-data-[state=checked]:text-accent-foreground"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground"
                   >
                     <User className="mb-3 h-6 w-6" />
                     Student
@@ -88,7 +88,7 @@ export function AuthForm() {
                   <RadioGroupItem value="business" id="business-login" className="peer sr-only" />
                   <Label
                     htmlFor="business-login"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent peer-data-[state=checked]:text-accent-foreground"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground"
                   >
                     <Briefcase className="mb-3 h-6 w-6" />
                     Business
@@ -98,7 +98,7 @@ export function AuthForm() {
                   <RadioGroupItem value="customer" id="customer-login" className="peer sr-only" />
                   <Label
                     htmlFor="customer-login"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent peer-data-[state=checked]:text-accent-foreground"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground"
                   >
                     <ShoppingBag className="mb-3 h-6 w-6" />
                     Shopper
@@ -148,7 +148,7 @@ export function AuthForm() {
                   <RadioGroupItem value="student" id="student" className="peer sr-only" />
                   <Label
                     htmlFor="student"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent peer-data-[state=checked]:text-accent-foreground"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground"
                   >
                     <User className="mb-3 h-6 w-6" />
                     Student
@@ -159,7 +159,7 @@ export function AuthForm() {
                   <RadioGroupItem value="business" id="business" className="peer sr-only" />
                   <Label
                     htmlFor="business"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent peer-data-[state=checked]:text-accent-foreground"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground"
                   >
                     <Briefcase className="mb-3 h-6 w-6" />
                     Business
@@ -170,7 +170,7 @@ export function AuthForm() {
                   <RadioGroupItem value="customer" id="customer" className="peer sr-only" />
                   <Label
                     htmlFor="customer"
-                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent peer-data-[state=checked]:text-accent-foreground"
+                    className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground"
                   >
                     <ShoppingBag className="mb-3 h-6 w-6" />
                     Shopper
